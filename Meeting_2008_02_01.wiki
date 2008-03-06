@@ -1,4 +1,4 @@
-#summary WOMM meeting Feb 2 08
+#summary WOMM meeting Feb 1 08
 #labels Meeting-Notes
 
 =Minutes=
@@ -27,8 +27,7 @@
 
   * ruby on rails
   * events, activities, people
-  * later: repeating-events, repeating activities,
-  organizations, delegation
+  * later: repeating-events, repeating activities, organizations, delegation
   * microformats, rss, csv
   * test-driven design?
     ** unit-test algorithm-like functions
