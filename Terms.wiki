@@ -1,0 +1,60 @@
+#summary Preferred terminology
+
+=Terminology=
+
+===Tangent===
+aka "tan" or "tang": project name
+
+===Event===
+an event with a start and end date which groups activities
+
+====My Events====
+events of which the current user is a coordinator
+
+===Activity===
+aka job: an activity, optionally with a start and end date, to which a person can sign up
+
+====My Activities====
+activities to which the current user has signed up
+
+===Opening===
+aka slot: each activity has n _openings_; a person can sign up for an opening
+
+====Filled Opening====
+an opening to which a person has signed-up (an opening with a participant)
+
+====Available Opening====
+an opening to which no one has signed-up (an opening without a participant)
+
+===Waiting List===
+list of users waiting for an available opening, when all openings for an activity have been filled
+
+===Sign Up===
+(verb) a person _signs up_ to fill an available activity
+
+===Withdraw===
+(verb) a person _withdraws_ to cancel her participation in an activity (the opposite of signing-up)
+
+===Wait-Listed===
+(verb) a person is _wait-listed_ when she signs up to fill an activity with no available openings
+
+===Person===
+aka user: an end user
+
+====Registered User====
+aka returning user: a person with an existing tangent account
+
+====New User====
+aka unregistered user: a person without an existing tangent account
+
+===Coordinator===
+aka owner: an event coordinator is a person who has permission to manage the event (defaults to the event creator)
+
+===Participant===
+an activity participant is a person who has signed-up for the activity
+
+===Attribute (of a Person)===
+skill or quality a person has, such as the ability to lift 50 pounds, or being at least 21 years old
+
+===Criterion (for an Activity)===
+attribute of a person suggested/required for an activity
