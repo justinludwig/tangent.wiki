@@ -1,0 +1,75 @@
+#summary WOMM meeting Feb 2 08
+#labels Meeting-Notes
+
+=Minutes=
+
+==project name==
+
+  * "tangent" aka "tang" or "tan"
+
+==hosting==
+==domain name==
+
+  * "swwomm.com"
+  * logo: ugly duckling
+
+==requirements for the first iteration==
+
+  # Self-registration
+  # Create an event
+  # Create activities within event
+  # Sign up for activity
+  # List events created
+  # List activities signed-up
+  # Un-sign up
+
+==high-level design==
+
+  * ruby on rails
+  * events, activities, people
+  * later: repeating-events, repeating activities, organizations, delegation
+  * microformats, rss, csv
+  * test-driven design?
+    * unit-test algorithm-like functions
+    * functional-test that pages don't blow up
+
+==tasks==
+
+  * set-up source-control (adam)
+  * set-up hosting (justin)
+  * set-up project
+  * mockups (justin)
+  * site template/css (justin)
+  * user-profile model (adam)
+  * event, activity model (adam)
+  * home page
+  * login page
+  * logout page
+  * self-reg page
+  * user-home page
+    * list events-created
+    * list activities signed-up
+  * create-event page
+    * edit event
+    * add activities
+    * edit activities
+  * view-event page
+    * sign up
+    * un-sign up
+
+==roadmap==
+
+  * organization page
+    * organizations have admins, members, and events
+  * search for activities
+  * calendars
+    * organization calendar
+    * personal calendar
+  * advanced profile
+    * skills
+    * activities of interest
+  * notify users of upcomming events
+    * in their neighborhood
+    * requiring their skills
+    * matching their interests
+  * repeating events, with scheduling
