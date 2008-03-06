@@ -1,0 +1,88 @@
+#summary WOMM meeting Feb 22 08
+#labels Meeting-Notes
+
+=Agenda=
+
+==More Mockups==
+  * http://swwomm.com/mockups/0.1/event-new.html
+  * http://swwomm.com/mockups/0.1/activity-new.html (from Add button of event-new.html)
+  * http://swwomm.com/mockups/0.1/event.html
+  * http://swwomm.com/mockups/0.1/signup.html (from Sign Up link of event.html)
+
+==Privacy==
+  * access control on user profile?
+    * maybe only users who've signed up for the same event should be able to see another user's profile?
+  * need privacy policy
+  * need to allow users to delete themselves from system
+
+==Misc==
+  * javascript required v. progressive enhancement?
+  * user names: first + last v. nickname v. username v. display name?
+
+=Minutes=
+
+==My Stuff Page==
+  * focus on upcoming meetings
+    * show my upcoming activities first
+    * then old activities
+    * then my upcoming events
+    * then old events
+
+==New Event Page==
+  * add tags field
+  * add details field
+    * description = brief description
+    * details = full-page description
+
+==New Activity Page==
+  * add tags field
+  * add details field
+    * aka responsibilities
+    * aka things you do
+    * ex we need two-dozen doughnuts
+  * add criteria field
+    * aka skills you have
+    * ex must be able to lift 50 lbs
+    * 0.1: free-form text field
+    * later: list of specific criteria
+      * either boolean (can use a hammer)
+      * or range (kids 12-14 years old)
+
+==View Event Page==
+  * show event owner
+  * main activity list: instead of showing one row for every person who's signed up, show one row for every activity, indicating whether it is filled or there are still openings
+  * allow switching between
+    * All Activities (default)
+    * My Activities (those for which I've signed up)
+    * Available Activities (those for which there are still openings)
+  * clicking Sign Up link always takes user to sign up page, which includes full activity details
+  * later: provide feedback form for event
+    * q: more like discussion board (threaded) or blog comments (flat)?
+
+==Sign Up Page==
+  * show event owner
+  * include disclaimer re: signing up allows event owner to see your profile info
+  * nix separate Sign Up as Returning User section:
+    * for a new, unregistered user:
+      * enters email, first+last name
+      * new account is created (and user logged in)
+      * user is sent auto-generated password
+    * for returning user, not logged in:
+      * enters email, first+last name
+      * displays User Already Exists message, prompts for password (with I Forgot link)
+      * user enters password (or clicks I Forgot and is sent new password via email), and logs in
+    * for returning user, already logged in:
+      * no email/name/password fields, user just clicks Sign Up button
+
+==Privacy Issues==
+  * no one else can see user profile info
+    * except owners of events for which users have signed up (show disclaimer on sign-up page)
+  * even event owners can't see user's email address
+    * obscure like yahoo-groups ala "zorkonvash@..."
+    * include Send Email form on public View User page
+
+==Misc==
+  * for now, user's display name = first (required) + last
+  * javascript required
+    * but first try to design with pure html
+    * and then add js to enhance user experience
