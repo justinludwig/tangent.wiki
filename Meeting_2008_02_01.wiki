@@ -1,4 +1,5 @@
 #summary WOMM meeting Feb 15 08
+#labels Meeting-Notes
 
 =Agenda=
 
