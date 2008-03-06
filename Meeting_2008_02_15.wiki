@@ -1,0 +1,78 @@
+#summary WOMM meeting Feb 15 08
+#labels M
+
+=Agenda=
+
+  * http://swwomm.com/mockups/0.1/login.html
+  * http://swwomm.com/mockups/0.1/register.html
+  * http://swwomm.com/mockups/0.1/my.html
+
+
+=Minutes=
+
+
+==My  Stuff Page=
+  * focus on upcoming activities
+  * perhaps list old events/activities separately?
+
+==View Event Page=
+  * event name
+  * event description
+  * list of activities
+    * activity name
+    * activity description
+    * list of openings
+      * each opening displays either:
+      * name of user who signed up
+      * "available" (with link to sign-up)
+      * me (with link to un-sign-up)
+
+==3 objects: event, activity, user=
+  * every event is owned by 1 user (maybe n users?)
+    * event n-1 user
+    * event has start/end time
+  * every activity is associated with 1 event
+    * activity n-1 event
+    * activity may have separate start/end time
+  * every user can sign up to every activity
+    * (although activities can have a fixed number of openings)
+    * user n-n activity
+    * an opening is not an object
+      * just a potential relationship between any user and this specific activity
+      * total openings is just an integer field on the activity object
+      * filled openings can be calculated by querying for the number of users related to the activity
+      * unfilled openings can be calculated by subtracting the filled openings from the total openings
+      * later, the wait-list can be a second n-n relation between users and activities
+
+==0.1 approach=
+  * cut everything that can be cut from 0.1
+  * no access control on views
+  * following access control on edits:
+    * only owner can edit own events
+    * only user can edit own profile
+    * only user can sign/un-sign-up self
+    * any user can sign up to any activity
+  * probably need list-of-all-events page (for admin purposes -- and for google)
+    * users don't need it: can invite other users by linking to event page from email or external website
+
+==post 0.1=
+  * search for events/activities/etc
+  * user can add pictures to own profile
+  * owner can add pictures to event/activity descriptions
+  * event has printable view for use on-site
+    * (who's signed up, pictures, dates and times)
+  * each event includes a mailing list for the event
+  * each event includes email notifications
+    * notify participant on sign-up (confirm that you've successfully signed-up)
+    * notify owner on sign-up
+    * notify participant on un-sign-up (confirm that you've successfully un-signed-up)
+    * remind owner/participant the day before
+    * notify participant of changes to event/activity
+
+==open issues=
+  * Create/Edit Event Page
+  * privacy:
+    * access control on user profile?
+      * maybe only users who've signed up for the same event should be able to see another user's profile?
+    * need privacy policy
+    * need to allow users to delete themselves from system
