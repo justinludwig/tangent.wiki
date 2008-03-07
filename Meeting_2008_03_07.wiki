@@ -5,7 +5,8 @@
 
 ==0.1 Tasks==
   
-  * create rails project
+  * create hello-world rails project
+  * create tangent rails project
   * create object models
   * create html templates
   * public home page
