@@ -1,0 +1,45 @@
+#summary WOMM meeting Mar 3 08
+#labels Meeting-Notes
+
+=Agenda=
+
+==0.1 Tasks==
+  
+  * create rails project
+  * create object models
+  * create html templates
+  * public home page
+    * static content (welcome text)
+  * login page
+  * logout page
+  * self-reg page
+  * user home page
+    * list my upcoming activities
+    * list my old activities
+    * list my upcoming events
+    * list my old events
+  * new event page
+    * set event details
+    * add/remove activities
+  * edit event page (also coordinator's view of event)
+    * set event details
+    * add/remove activities
+  * view event page
+    * show event details
+    * list filled and available openings
+  * nev activity page
+    * set activity details
+  * edit activity page
+    * set activity details
+  * view activity page
+    * show activity details
+    * list participants
+  * my profile page
+    * set my profile details
+  * public profile page
+    * event coordinator can view participant's public details
+  * privacy policy
+  * about page?
+  * feedback page?
+  * forum page?
+  * blog page?
