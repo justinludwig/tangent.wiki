@@ -44,3 +44,17 @@
   * feedback page?
   * forum page?
   * blog page?
+
+=Minutes=
+
+  * 0.1 site-wide feedback via email
+    * either as simple email link, or perhaps send-email form
+    * perhaps a google group? check if unregistered users can send msgs to google groups
+  * slogans: "sign-up to the web", "meet me on the web"
+  * tangent as nexus between other services like maps (google), friends (facebook), calendar, etc.
+    * google gadgets, facebook widgets, etc. key integration point
+
+==Actions==
+
+  * adam and justin to create hello-world rails project by next week Friday (14th)
+  * start adding features to issues list
