@@ -1,0 +1,74 @@
+#summary How to setup mongrel_cluster plus apache.
+
+=Mongrel Plus Apache Setup=
+
+  * from:
+    * https://help.ubuntu.com/community/RubyOnRails
+    * http://www.dit.gov.bt/admin/index.php/Rails_production_server
+    * http://www.urbanpuddle.com/articles/2008/01/09/install-ruby-on-rails-on-ubutu-gutsy-gibbon-apache-version
+    * with ssl: http://whatimean.wordpress.com/2008/02/20/ssl-for-apache-and-rails/
+  * install ruby, ruby-dev, rails, gems, mongrel
+    * sudo apt-get install mysql-server mysql-client libmysqlclient15-dev libmysql-ruby1.8 ruby1.8-dev ruby1.8 ri1.8 rdoc1.8 irb1.8 libreadline-ruby1.8 libruby1.8 libopenssl-ruby irb1.8 libdbd-mysql-perl libdbi-perl libmysql-ruby1.8 libmysqlclient15-dev libmysqlclient15off libnet-daemon-perl libopenssl-ruby libopenssl-ruby1.8 libplrpc-perl libreadline-ruby1.8 libruby1.8 mysql-client mysql-client-5.0 mysql-common mysql-server mysql-server-5.0 rdoc1.8 ri1.8 ruby1.8 ruby1.8-dev zlib1g-dev
+    * sudo gem install rails --include-dependencies (twice)
+    * sudo gem install mongrel_cluster --include-dependencies
+      * choose mongrel xxx (ruby)
+    * sudo gem install mysql
+      * (had to re-install ubuntu ruby-dev package for some reason)
+  * create testapp:
+    * rails testapp
+    * cd testapp
+    * ruby script/server
+  * install apache
+  * configure apache:
+    * sudo a2enmod rewrite
+    * sudo a2enmod proxy
+    * sudo a2enmod proxy_balancer
+    * sudo a2enmod proxy_http
+    * create /etc/apache2/sites-available/tangent:
+{{{
+ProxyRequests Off
+
+<Proxy *>
+    Order allow,deny
+    Allow from all
+</Proxy>
+
+<Proxy balancer://tangent>
+    BalancerMember http://127.0.0.1:3300
+    BalancerMember http://127.0.0.1:3301
+    BalancerMember http://127.0.0.1:3302
+</Proxy>
+
+ProxyPass /tangent balancer://tangent/tangent
+ProxyPassReverse /tangent balancer://tangent/tangent
+ProxyPreserveHost on
+}}}
+    * sudo a2ensite tangent
+  * configure mongrel
+    * sudo chmod u+x /var/lib/gems/1.8/gems/mongrel_cluster-1.0.5/bin/mongrel_cluster_ctl
+    * sudo ln -s /var/lib/gems/1.8/gems/mongrel_cluster-1.0.5/bin/mongrel_cluster_ctl /usr/bin/mongrel_cluster_ctl
+    * sudo cp /var/lib/gems/1.8/gems/mongrel_cluster-1.0.5/resources/mongrel_cluster /etc/init.d/mongrel_cluster
+    * sudo vi /etc/init.d/mongrel_cluster
+{{{
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local:/usr/local/sbin:/usr/local/bin
+CONF_DIR=/etc/mongrel_cluster
+PID_DIR=/var/run/mongrel_cluster
+USER=www-data
+}}}
+    * sudo chmod +x /etc/init.d/mongrel_cluster
+    * sudo update-rc.d mongrel_cluster defaults
+    * sudo mkdir /etc/mongrel_cluster
+    * create config/mongrel_cluster.yml in testapp:
+{{{
+--- 
+cwd: /home/me/testapp
+port: 3300
+environment: production
+group: www-data
+user: www-data
+address: 127.0.0.1
+pid_file: /var/run/mongrel_cluster/mongrel.pid
+servers: 3
+prefix: /tangent
+}}}
+    * sudo ln -s /home/me/testapp/config/mongrel_cluster.yml /etc/mongrel_cluster/testapp.yml
