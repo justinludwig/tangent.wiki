@@ -1,0 +1,24 @@
+#summary How to setup mysql for rails.
+
+=MySQL Setup=
+
+  * from: http://www.webdevelopersnotes.com/tutorials/sql/mysql_primer_creating_a_database.php3
+  * installed mysql via apt-get from MongrelPlusApacheSetup
+    * and sudo gem install mysql
+  * mysql -u root -p
+    * create database testapp; (need trailing semicolon)
+    * show databases;
+    * GRANT ALL ON testapp.`*` TO rails@localhost IDENTIFIED BY "mypassword";
+    * quit;
+  * mysql -u rails -p
+    * USE testapp;
+    * CREATE TABLE recipes ( id int unsigned not null auto_increment primary key, title varchar(255), instructions text );
+    * quit;
+  * configure testapp/config/database.yml with db/user/pswd
+  * mysql -D testapp -u rails -p
+    * DESCRIBE recipes;
+    * ALTER TABLE recipes ADD COLUMN time TIME;
+    * ALTER TABLE recipes ADD COLUMN category_id int unsigned not null;
+    * ALTER TABLE recipes ADD CONSTRAINT fk_recipes_categories foreign key (category_id) references categories(id);
+    * DESCRIBE recipes;
+    * quit;
