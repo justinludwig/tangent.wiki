@@ -1,0 +1,93 @@
+#summary WOMM meeting Mar 14 08
+#labels Meeting-Notes
+
+=Agenda=
+
+==Review Hello-World Experience==
+
+  * justin: http://www.onlamp.com/pub/a/onlamp/2005/01/20/rails.html
+    * overall: dead simple
+    * tried MongrelPlusApacheSetup which was complicated
+    * tried MySQLSetup which was simple
+      * hand-built sql tables -- probably should use active-record migrations instead?
+    * tried [http://www.aptana.com/rails RadRails] for eclipse which was good (lots of extra aptana shit though)
+
+==Getting Started With 0.1==
+
+  * create schema
+    * tables: events, activities, people, signups
+    * signups many-to-many between activities and people: http://blog.hasmanythrough.com/2007/1/15/basic-rails-association-cardinality
+    * with this + scaffolding gives us basic crud
+  * create layout template
+    * can probably use for one layout for everything right now
+  * create login page
+    * create/edit/delete requires login, view anon
+    * except person create is anon (self-reg)
+  * refine controller/views for each model:
+    * Event
+      * new event page (create)
+      * view event page (non-coordinator's view)
+      * edit event page (coordinator's view)
+      * user home (list)
+    * Activity
+      * new activity page (create)
+      * view activity page (non-coordinator's view)
+      * edit activity page (coordinator's view)
+      * view event (list)
+      * edit event (list)
+    * Person
+      * self-reg (create)
+      * my profile (edit)
+      * public profile (view)
+    * Signup
+      * signup page (create)
+      * view activity page? (list users signed up to activity)
+      * some other event view which lists all users who've signed up to the event?
+      * user home (list)
+    * view/edit event pages probably the most tricky
+      * activity list combines all four models
+    * create signup also complicated because anon v. authenticated user etc
+    * most everything else pretty straightforward crud
+
+==Use Cases==
+
+Use cases which validate 0.1 is sufficient to be useful even without any additional features (how we know we're done with 0.1). It should be obvious for a novice user how to create/update these events and activities (as a coordinator), as well as to how to sign-up/withdraw to/from the activities (as a participant).
+
+===Ping Pong Tournament===
+
+  * as multiple events:
+    * many people sign up to participate in the tournament (Tournament event)
+    * two people sign up for a game-time (Game event)
+  * or as one event?:
+    * many people sign up to participate in the event
+    * two people sign up for a game activity
+
+===Church Pot Lock===
+
+  * single event (Pot Luck), many activities
+    * set-up
+    * clean-up
+    * drinks (2 openings)
+    * salad (5 openings)
+    * main  dish (10 openings)
+    * desert (5 openings)
+
+===Bingo Night===
+
+  * set-up
+  * clean-up
+  * cashier
+  * official scorer
+  * drawer of the balls
+  * participant
+
+===Habit Building===
+
+  * carpenter (4 openings)
+  * electrician (2 openings)
+  * plumber (2 openings)
+  * landscaper (2 openings)
+  * runner (2 openings; must have car)
+  * general workman (10 openings)
+  * refreshments (1 opening at 10:00 am, 1 at 2:00 pm)
+  * lunch (1 opening at 12:00 pm)
