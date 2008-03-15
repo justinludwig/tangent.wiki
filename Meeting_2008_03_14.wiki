@@ -91,3 +91,18 @@ Use cases which validate 0.1 is sufficient to be useful even without any additio
   * general workman (10 openings)
   * refreshments (1 opening at 10:00 am, 1 at 2:00 pm)
   * lunch (1 opening at 12:00 pm)
+
+=Minutes=
+
+  * rails looks real easy, but hard to find tutorials/examples for 2.0
+  * may want notifications for tan 0.1
+    * send via seperate thread -- is that possible/necessary?
+  * ping-pong tourney: each round is an event
+  * work towards "bingo" milestone
+    * satisfy Bingo Night use case
+
+=Actions=
+
+  * adam and justin each create "hello tangent" project
+    * adam tackle event crud
+    * justin tackle person crud
