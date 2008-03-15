@@ -14,7 +14,7 @@
       * choose mongrel xxx (ruby)
     * sudo gem install mysql
       * (had to re-install ubuntu ruby-dev package for some reason)
-    * [update]: to install rails 2.0:
+    * *update: to install rails 2.0:*
       * sudo gem install rake --source=http://gems.rubyforge.org
       * sudo gem install rails --source=http://gems.rubyforge.org
       * sudo gem install mongrel_cluster --source=http://gems.rubyforge.org
