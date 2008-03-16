@@ -20,6 +20,9 @@
       * sudo gem install rails --source=http://gems.rubyforge.org
       * sudo gem install mongrel_cluster --source=http://gems.rubyforge.org
       * sudo gem install mysql --source=http://gems.rubyforge.org
+      * sudo ln -s /var/lib/gems/1.8/bin/rails /usr/bin/rails
+      * sudo ln -s /var/lib/gems/1.8/bin/rake /usr/bin/rake
+      * sudo ln -s /var/lib/gems/1.8/bin/mongrel_rails /usr/bin/mongrel_rails
   * create testapp:
     * rails testapp
     * cd testapp
