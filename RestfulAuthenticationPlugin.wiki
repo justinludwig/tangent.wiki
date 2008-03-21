@@ -1,0 +1,90 @@
+#summary Using restful_authentication plugin for people and sessions.
+
+=restful_authentication Plugin=
+
+from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
+
+  * install auth plugins
+    * cd projects/tan1
+    * script/plugin install http://elitists.textdriven.com/svn/plugins/acts_as_state_machine/trunk
+    * script/plugin source http://svn.techno-weenie.net/projects/plugins
+    * script/plugin install restful_authentication
+  * create person/session models
+    * script/generate authenticated person sessions --stateful
+  * fixup generated models
+    * open up app/models/person.rb
+      * change `authenticate` from `:login => login` to `:email => login`
+      * change `#{login}` to `#{email}`
+      * remove reference to `:login` in `attribute_accessible`
+        * add `:display_name`
+      * modify validation:
+{{{
+  validates_presence_of     :email
+  validates_length_of       :email,    :maximum => 50
+  validates_uniqueness_of   :email
+  validates_format_of       :email,    :with => /^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i 
+  validates_presence_of     :password,                   :if => :password_required?
+  validates_presence_of     :password_confirmation,      :if => :password_required?
+  validates_length_of       :password, :within => 8..50, :if => :password_required?
+  validates_confirmation_of :password,                   :if => :password_required?
+  validates_presence_of     :display_name
+  validates_length_of       :display_name,:within => 1..50
+  validates_format_of       :display_name,:with => /\S/ 
+}}}
+      * change `remember_me` from `2.weeks` to `2.months`
+      * remove references to `activation_code` and 'activated_at`
+    * open app/db/xxx_create_people.rb
+      * remove `:login`, `:activation_code, and `:activated_at`
+      * add: `:display_name`
+  * fixup generated controller code
+    * open app/controlers/people_controlers.rb
+      * remove `before_filter` and `activate` thru `purge` methods (don't let anyone activate, suspend, delete users)
+    * open app/models/person_observer.rb
+      * remove deliver_activation notification
+    * open app/models/person_mailer.rb
+      * ditch activation_code business
+    * open app/controllers/application.rb
+      * add `include AuthenticatedSystem` as first line
+  * fixup generated views
+    * open app/views/people/new.html.erb
+      * remove login field
+      * add display_name field
+    * open app/views/sessions/new.html.erb
+      * change Login field label to Email
+      * uncomment remember_me field
+    * open app/views/person_mailer/activation.html.erb
+      * change `login` to `display_name`
+    * open app/views/person_mailer/signup_notification.html.erb
+      * change `login` to `email`
+  * fixup generated config
+    * open app/config/routes.rb
+      * change `:peoples` to `:people`
+    * open app/config/environment.rb
+      * uncomment default_timezone line (use utc)
+      * add `config.active_record.observers = :person_observer`
+  * generate second app with regular scaffolding
+    * rails ta2
+    * cd ta2
+    * ruby script/generate scaffold Person email:string password:string password_confirmation:string display_name:string
+  * copy scaffolding from second app
+    * public/stylesheets/scaffold.css
+    * app/views/layouts/people.html.erb
+    * app/views/people/`*`
+    * contents of app/controllers/people_controller.rb, except merge `create` method from original controller:
+{{{
+  def create
+    @person = Person.new(params[:person])
+
+    respond_to do |format|
+      @person.register! if @person.valid?
+      if @person.errors.empty?
+        flash[:notice] = "Thanks for signing up!"
+        format.html { redirect_back_or_default(@person) }
+        format.xml  { render :xml => @person, :status => :created, :location => @person }
+      else
+        format.html { render :action => "new" }
+        format.xml  { render :xml => @person.errors, :status => :unprocessable_entity }
+      end
+    end
+  end
+}}}
