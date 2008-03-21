@@ -89,6 +89,7 @@ from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
     end
   end
 }}}
+      * and change `destroy` method from calling `@person.destroy` (deletes record) to `@person.delete!` (invokes delete state-transition)
   * fancify app/views/layouts/application.html.erb
     * add page title:
 {{{
