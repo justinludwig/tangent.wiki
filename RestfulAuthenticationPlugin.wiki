@@ -89,3 +89,10 @@ from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
     end
   end
 }}}
+  * add current_person.display_name and logout link to app/views/layouts/people.html.erb
+{{{
+<% if logged_in? %>
+<div>Hello, <%= current_person.display_name %>! <%= link_to 'Log out', session_path, :method => :delete %></div>
+<% end %>
+
+}}}
