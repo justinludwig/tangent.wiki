@@ -13,6 +13,7 @@ from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
     * script/generate authenticated person sessions --stateful
   * fixup generated models
     * open up app/models/person.rb
+      * change `:register' transition to from `:pending` to `:active`
       * change `authenticate` from `:login => login` to `:email => login`
       * change `#{login}` to `#{email}`
       * remove reference to `:login` in `attribute_accessible`
