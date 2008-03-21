@@ -18,6 +18,7 @@
       t.column :state, :string, :limit => 20, :null => :no, :default => 'passive'
       t.column :deleted_at, :datetime
 }}}
+    * also have session controller for logging in/out
   * report on events -- adam
   * What's next?
     * create a canonical rails project (with 2.0), checkin to svn
