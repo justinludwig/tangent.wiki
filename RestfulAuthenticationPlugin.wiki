@@ -69,7 +69,7 @@ from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
     * ruby script/generate scaffold Person email:string password:string password_confirmation:string display_name:string
   * copy scaffolding from second app
     * public/stylesheets/scaffold.css
-    * app/views/layouts/people.html.erb
+    * app/views/layouts/people.html.erb to app/views/layouts/application.html.erb
     * app/views/people/`*`
     * contents of app/controllers/people_controller.rb, except merge `create` method from original controller:
 {{{
@@ -89,10 +89,20 @@ from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
     end
   end
 }}}
-  * add current_person.display_name and logout link to app/views/layouts/people.html.erb
+  * fancify app/views/layouts/application.html.erb
+    * add page title:
+{{{
+  <title><% if @page_title %><%=h @page_title %> - <% end %>Tangent</title>
+}}}
+      * other views can set title:
+{{{
+<% @page_title = "Edit " << @person.display_name %>
+}}}
+    * add login/logout links:
 {{{
 <% if logged_in? %>
-<div>Hello, <%= current_person.display_name %>! <%= link_to 'Log out', session_path, :method => :delete %></div>
+  <p>Welcome, <%=h current_person.display_name %>. <%= link_to "Logout", session_path, :method => "delete" %></p>
+<% else %>
+  <p>You are not logged in. <%= link_to "Register", new_person_path %> or <%= link_to "Login", new_session_path %></p>
 <% end %>
-
 }}}
