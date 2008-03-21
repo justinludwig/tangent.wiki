@@ -1,0 +1,14 @@
+#summary WOMM meeting Mar 21 08.
+#labels Meeting-Notes
+
+=Agenda=
+
+  * report on people -- justin
+    * RestfulAuthenticationPlugin
+  * report on events -- adam
+  * What's next?
+    * create a canonical rails project (with 2.0), checkin to svn
+    * checkin event scaffolding
+    * checkin person scaffolding
+    * work on activities
+    * ???
