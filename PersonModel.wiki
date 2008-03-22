@@ -1,0 +1,43 @@
+#summary Notes on the person model.
+
+=Person Model=
+
+==Relationships==
+
+  * has-many EventModel (as coordinator)
+  * has-many ActivityModel (as participant)
+    * through PersonModel?
+
+==Fields==
+
+  * email
+    * also used as login name
+  * password
+    * not stored in db
+  * password hash
+  * salt
+  * display-name
+    * arbitrary display name, may be first + last, nickname, etc
+  * remember-me token
+    * part of remember-me scheme used RestfulAuthenticationPlugin
+    * but with cookie-based sessions, remember-me might not be needed
+      * (session-state is persisted in cookie)
+      * need to investigate more, including session timeout
+  * remember-me expiration-time
+    * also part of RestfulAuthenticationPlugin
+  * state
+    * also part of RestfulAuthenticationPlugin
+    * one of following:
+      * passive
+      * pending
+      * active
+      * suspended
+      * deleted
+    * might be overkill for now -- users will pretty much always be in active state
+      * nice to have a `deleted` state however, instead of actually deleting user record from database; that way we won't have errors when we try to list the users signed-up to an activity, and one of the users has been deleted
+  * created_at
+    * rails manages this field automatically
+  * updated_at
+    * rails manages this field automatically
+  * deleted_at
+    * also part of RestfulAuthenticationPlugin
