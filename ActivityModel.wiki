@@ -6,7 +6,8 @@
 ==Relationships==
 
   * belongs-to EventModel
-  * has-many PeopleModel (filled openings)
+  * has-many PersonModel (filled openings)
+    * through ParticipationModel?
 
 ==Fields==
 
@@ -27,3 +28,7 @@
   * start-date (optional)
   * end-date (optional)
   * tags
+  * created_at
+    * rails manages this field automatically
+  * updated_at
+    * rails manages this field automatically
