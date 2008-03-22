@@ -6,7 +6,7 @@
 
   * has-many EventModel (as coordinator)
   * has-many ActivityModel (as participant)
-    * through PersonModel?
+    * through ParticipationModel?
 
 ==Fields==
 
