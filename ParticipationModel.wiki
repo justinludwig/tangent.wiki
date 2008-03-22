@@ -1,17 +1,25 @@
 #summary Notes on a possible participation model.
 #labels Phase-Design
 
-=Participation Model=
+= Participation Model =
 
 We may want to have a separate model for the activity-to-people relationship (aka filled opening). This may be useful in the future if we want add extra metadata to the relationship, like to indicate that it's a re-occurring participation, or that the participation is tenative; or if we want to use this same relationship for the wait-list (say, by adding a field to indicate that this participation is wait-listed (perhaps using acts_as_state_machine plugin?)); or to otherwise annotate the relationship.
 
-==Relationships==
+Adam:  thoughts (perhaps move to another wiki...)
+I like this idea.  I think we should call this "Participant" and each activity would have  a list of "participants", not people (it might also be useful to be able to get a list of participants for a given event, regardless of activity).  This way we could abstract participants from being required to be a person in our data model in certain situations (i.e. just an email address, a facebook friend, etc.).
 
+The wait list idea is interesting.  We could simply use the standard fields of "created_date" to transfer the status from "waiting" to "active" if metadata changes occur or other participants status changes.
+
+Another use of the status is for confirming participation (I suppose we could just use the "tenative" mentioned above).  But it would be useful to register users, perhaps by getting a list at a convention, and then having the users login to the site at a later date and confirm their attendance or use a link in a generated email to confirm.  In fact, we could allow events to have automatic participant confirmation.
+
+== Relationships ==
   * belongs-to ActivityModel
   * belongs-to PersonModel
 
-==Fields==
-
+== Fields ==
+  * status
+    * active, tenative, wait_list, etc.
+  * confirmed
   * created_at?
     * managed by rails automatically
   * updated_at?
