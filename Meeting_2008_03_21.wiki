@@ -26,3 +26,15 @@
     * checkin person scaffolding
     * work on activities
     * ???
+
+=Minutes=
+
+  * rails hides lots of complexity, so just a few lines of custom code does a lot -- but it's hard to figure out what's needed
+  * approach: lay down initial project, initial scaffolding, and add functionality incrementally
+  * approach: ignore incremental db migrations -- for now just blow away db and re-create with newest schema
+
+=Actions=
+
+  * layout down initial project (justin)
+  * add event scaffolding (adam)
+  * add person scaffolding w/ restful_authentication (justin)
