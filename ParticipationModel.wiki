@@ -5,7 +5,8 @@
 
 We may want to have a separate model for the activity-to-people relationship (aka filled opening). This may be useful in the future if we want add extra metadata to the relationship, like to indicate that it's a re-occurring participation, or that the participation is tenative; or if we want to use this same relationship for the wait-list (say, by adding a field to indicate that this participation is wait-listed (perhaps using acts_as_state_machine plugin?)); or to otherwise annotate the relationship.
 
-Adam:  thoughts (perhaps move to another wiki...)
+_Adam:  Some thoughts (perhaps move to another wiki...)_
+
 I like this idea.  I think we should call this "Participant" and each activity would have  a list of "participants", not people (it might also be useful to be able to get a list of participants for a given event, regardless of activity).  This way we could abstract participants from being required to be a person in our data model in certain situations (i.e. just an email address, a facebook friend, etc.).
 
 The wait list idea is interesting.  We could simply use the standard fields of "created_date" to transfer the status from "waiting" to "active" if metadata changes occur or other participants status changes.
