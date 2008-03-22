@@ -1,0 +1,18 @@
+#summary Notes on data model.
+#labels Phase-Design
+
+=Data Model=
+
+Comprised of three main objects:
+
+  * EventModel
+    * has-many activities
+    * has-many people (coordinators)
+  * ActivityModel
+    * belongs-to event
+    * has-many people (filled openings)
+  * PersonModel
+    * has-many events (as coordinator)
+    * has-many activities (as participant)
+
+There may eventually be a second many-to-many relationship between activites and people representing the wait list (or perhaps just another field on the the activites-people join model?).
