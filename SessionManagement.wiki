@@ -1,0 +1,17 @@
+#summary Notes on session management.
+#labels Phase-Design
+
+=Session Management=
+
+By default, rails 2.0 stores session state in a cookie. This is really efficient -- as long as you don't store a lot of crap in your session. It also means we might not need separate remember-me functionality -- if we set the session-timeout to a few months, it accomplishes the same thing that remember-me is supposed to. Need to investigate rails' session managment/configuration further (also note that long-term cookie storage needs to be documented in privacy policy).
+
+==Session Helpers==
+
+The RestfulAuthenticationPlugin provides a number of helpers; see the lib/authenticated_system.rb file. Because app/controllers/application.rb includes `AuthenticatedSystem`, all controllers and views have access to the methods implemented in authenticated_system.rb. The most useful are the following:
+
+  * `logged_in?` - returns true if the current user has logged in; false if not
+  * `current_person` - person model for the current user if logged in; nil if not
+  * `login_required` - redirects to login page if user not logged in; typically used in controller filters, like this for app/controllers/people_controller.rb:
+{{{
+  before_filter :login_required, :except => [ :new, :create ]
+}}}
