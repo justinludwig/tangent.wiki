@@ -7,7 +7,7 @@
 
   * has-many ActivityModel
   * has-many PeopleModel (coordinators)
-    * initially only the user who created the event is the coordinator
+    * initially only the person who created the event is the coordinator
 
 ==Fields==
 
@@ -19,3 +19,7 @@
   * start-date
   * end-date
   * tags
+  * created_at
+    * rails manages this field automatically
+  * updated_at
+    * rails manages this field automatically
