@@ -1,0 +1,29 @@
+#summary Notes on the activity model.
+#labels Phase-Design
+
+=Activity Model=
+
+==Relationships==
+
+  * belongs-to EventModel
+  * has-many PeopleModel (filled openings)
+
+==Fields==
+
+  * name
+  * description?
+    * justin: I don't think this is needed for now
+  * details
+    * full-page html details, including responsibilities and tasks-to-perform
+    * ex: we need two-dozen doughnuts 
+  * criteria
+    * free-form text field?
+    * lists skills you must have; ex: must be able to lift 50 lbs
+    * later: list of specific criteria
+      * either boolean (can use a hammer)
+      * or range (kids 12-14 years old) 
+  * openings
+    * initial number of available openings
+  * start-date (optional)
+  * end-date (optional)
+  * tags
