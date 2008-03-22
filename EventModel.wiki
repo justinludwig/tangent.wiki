@@ -1,0 +1,21 @@
+#summary Notes on the event model.
+#labels Phase-Design
+
+=Event Model=
+
+==Relationships==
+
+  * has-many ActivityModel
+  * has-many PeopleModel (coordinators)
+    * initially only the user who created the event is the coordinator
+
+==Fields==
+
+  * name
+  * description?
+    * justin: I don't think separate description is needed for now
+  * details
+    * full-page html details
+  * start-date
+  * end-date
+  * tags
