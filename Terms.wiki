@@ -1,4 +1,5 @@
 #summary Preferred terminology
+#labels Featured
 
 =Terminology=
 
@@ -21,7 +22,7 @@ activities to which the current user has signed up
 aka slot: each activity has n _openings_; a person can sign up for an opening
 
 ====Filled Opening====
-an opening to which a person has signed-up (an opening with a participant)
+aka participation: an opening to which a person has signed-up (an opening with a participant)
 
 ====Available Opening====
 an opening to which no one has signed-up (an opening without a participant)
@@ -30,7 +31,7 @@ an opening to which no one has signed-up (an opening without a participant)
 list of users waiting for an available opening, when all openings for an activity have been filled
 
 ===Sign Up===
-(verb) a person _signs up_ to fill an available activity
+aka participate: (verb) a person _signs up_ to fill an available activity
 
 ===Withdraw===
 (verb) a person _withdraws_ to cancel her participation in an activity (the opposite of signing-up)
