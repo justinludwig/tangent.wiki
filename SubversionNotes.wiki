@@ -1,0 +1,14 @@
+#summary Notes on svn issues and tricks.
+#labels Phase-Implementation
+
+=SVN=
+
+==Adding Plugins==
+
+Supposedly the best way to add third-party rails plugins is to put them in the top-level vendors branch, and then copy them over into the rails project plugins directory. This complicated little dance is outlined here:
+
+http://blog.aisleten.com/2007/03/02/use-vendor-branches-for-plugins-not-scriptplugin-install/
+
+This is the same general idea advocated by the svn manual for maintaining third-party source code:
+
+http://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html
