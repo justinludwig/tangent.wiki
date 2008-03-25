@@ -13,13 +13,24 @@ The wait list idea is interesting.  We could simply use the standard fields of "
 
 Another use of the status is for confirming participation (I suppose we could just use the "tenative" mentioned above).  But it would be useful to register users, perhaps by getting a list at a convention, and then having the users login to the site at a later date and confirm their attendance or use a link in a generated email to confirm.  In fact, we could allow events to have automatic participant confirmation.
 
+_Justin:_
+
+That sounds good, although to split hairs, it still feels to me that this model represents the participation in the activity, rather than the participant herself (ie the status or confirmed fields refer to the participation in the specific activity, rather than to the person). But I think it's a good idea that while all participation instances initially will be related to a registered PersonModel, eventually some can instead use an email or url field to indicate who the participant is.
+
+I also like the status idea (although calling it "state" makes it fit in better with the acts_as_state_machine plugin). We might have the following states:
+
+  * confirmed: person has confirmed her participation either by signing up directly, or by confirming their participation after being invited by someone else
+  * tentative: person has confirmed, but indicated her participation is tentative
+  * invited: person has been invited by someone else
+  * waiting: person has indicated she would like to participate, but there are currently no openings
+
 == Relationships ==
   * belongs-to ActivityModel
   * belongs-to PersonModel
 
 == Fields ==
   * status
-    * active, tenative, wait_list, etc.
+    * active, tentative, wait_list, etc.
   * confirmed
   * created_at?
     * managed by rails automatically
