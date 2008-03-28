@@ -1,0 +1,8 @@
+#summary WOMM meeting Mar 28 08
+#labels Meeting-Notes
+
+=Agenda=
+
+  * update on PersonModel and SessionManagement (justin)
+  * update on EventModel (adam)
+  * discussion of ParticipationModel
