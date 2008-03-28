@@ -15,3 +15,10 @@ The RestfulAuthenticationPlugin provides a number of helpers; see the lib/authen
 {{{
   before_filter :login_required, :except => [ :new, :create ]
 }}}
+
+==Login and Logout==
+
+  * To create a new person, navigate to `/people/new` (aka `new_person_path`), which displays the `app/views/people/new.html.erb` view (via the `PeopleController.new` method). This is the _Register_ page.
+  * To create a new session, navigate to `/session/new` (aka `new_session_path`), which displays the `app/views/sessions/new.html.erb` view (via the `SessionsController.new` method). This is the _Login_ page.
+  * To delete the current session, delete `/session` (aka invoke delete method on `session_path`). The link to this method is the _Logout_ link (see the header links in `app/views/layouts/application.html.erb`).
+  * To view the current person, navigate to `/session` (aka `session_path`). This redirects to the current person (like `/people/1`).
