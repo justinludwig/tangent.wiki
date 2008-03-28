@@ -6,3 +6,19 @@
   * update on PersonModel and SessionManagement (justin)
   * update on EventModel (adam)
   * discussion of ParticipationModel
+
+=Minutes=
+
+  * ParticpantModel instead of ParticipationModel
+    * adam: more natural to call it "participant"
+    * justin: I still think it models the participation, but am okay with calling it "participant"
+  * open issue: deletion: delete from db, or simply flag as deleted?
+    * rails default: delete from db
+      * perhaps there's a way to have the scaffolding use deleted flag instead?
+    * can also use acts_as_state_machine plugin with a deleted state
+      * this is what restful_authentication generated for the PersonModel
+
+=Actions=
+
+  * justin: refine application layout and login/profile views
+  * adam: checkin event model
