@@ -6,8 +6,10 @@
 ==Relationships==
 
   * has-many ActivityModel
+  * has-one PersonModel (creator)
+    * this is the person who created the event
   * has-many PersonModel (coordinators)
-    * initially only the person who created the event is the coordinator
+    * the creator is automatically assigned to the coordinators list
 
 ==Fields==
 
@@ -16,11 +18,6 @@
     * justin: I don't think separate description is needed for now
   * details
     * full-page html details
-  * created_by
-  * owner
-    * person who is running this activity (might be different from creator)
-    * is "contact" a better name?
-    * default should be created_by user if not specified
   * start-date
   * end-date
   * tags
