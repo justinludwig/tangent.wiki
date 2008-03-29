@@ -16,6 +16,9 @@
     * justin: I don't think separate description is needed for now
   * details
     * full-page html details
+  * owner
+    * person who is running this activity (might be different from creator)
+    * is "contact" a better name?
   * start-date
   * end-date
   * tags
