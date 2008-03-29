@@ -1,0 +1,27 @@
+#summary Notes on the participant model.
+#labels Phase-Design
+
+=Participant Model=
+
+Represents a person's participation in an activity. Initially this person must be a represented by a PersonModel, but eventually this person may be represented simply by an email address or a url (like a link to a facebook profile).
+
+==Relationships==
+
+  * belongs-to ActivityModel
+  * belongs-to PersonModel
+
+==Fields==
+
+  * state
+    * one of the following:
+      * confirmed: person has confirmed her participation either by signing up directly, or by confirming her participation after being invited by someone else
+      * tentative: person has confirmed, but indicated her participation is tentative
+      * invited: person has been invited by someone else
+      * waiting: person has indicated she would like to participate, but there are currently no openings
+      * withdrawn: person has withdraw her participation (aka canceled or deleted)
+    * managed by acts_as_state_machine
+  * created_at
+    * rails manages this field automatically 
+  * updated_at
+    * rails manages this field automatically 
+  * deleted_at?
