@@ -2,7 +2,7 @@
 
 = Participation Model =
 
-_Replaced by ParticipantModel_
+_Replaced by ParticipantModel _
 
 
 We may want to have a separate model for the activity-to-people relationship (aka filled opening). This may be useful in the future if we want add extra metadata to the relationship, like to indicate that it's a re-occurring participation, or that the participation is tenative; or if we want to use this same relationship for the wait-list (say, by adding a field to indicate that this participation is wait-listed (perhaps using acts_as_state_machine plugin?)); or to otherwise annotate the relationship.
