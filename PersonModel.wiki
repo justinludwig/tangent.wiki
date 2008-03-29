@@ -6,7 +6,7 @@
 
   * has-many EventModel (as coordinator)
   * has-many ActivityModel (as participant)
-    * through ParticipationModel?
+    * through ParticipantModel
 
 ==Fields==
 
@@ -20,9 +20,6 @@
     * arbitrary display name, may be first + last, nickname, etc
   * remember-me token
     * part of remember-me scheme used RestfulAuthenticationPlugin
-    * but with cookie-based sessions, remember-me might not be needed
-      * (session-state is persisted in cookie)
-      * need to investigate more, including session timeout
   * remember-me expiration-time
     * also part of RestfulAuthenticationPlugin
   * state
