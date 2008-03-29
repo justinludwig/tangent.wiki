@@ -7,7 +7,7 @@
 
   * belongs-to EventModel
   * has-many PersonModel (filled openings)
-    * through ParticipationModel?
+    * through ParticipantModel
 
 ==Fields==
 
