@@ -10,9 +10,9 @@ Comprised of three main objects:
     * has-many people (coordinators)
   * ActivityModel
     * belongs-to event
-    * has-many people (filled openings)
+    * has-many people (filled openings, aka participants)
   * PersonModel
     * has-many events (as coordinator)
     * has-many activities (as participant)
 
-We may also want a separate ParticipationModel as the join model for the activity-to-person relationship, to allow for extra metadata like "tentative" or "re-occurring".
+The activity-to-person relationship also has its own object: ParticipantModel.
