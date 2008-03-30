@@ -6,7 +6,7 @@
 ==Relationships==
 
   * has-many ActivityModel
-  * has-one PersonModel (creator)
+  * belongs_to PersonModel (creator)
     * this is the person who created the event
   * has-many PersonModel (coordinators)
     * the creator is automatically assigned to the coordinators list
