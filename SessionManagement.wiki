@@ -3,7 +3,14 @@
 
 =Session Management=
 
-By default, rails 2.0 stores session state in a cookie. This is really efficient -- as long as you don't store a lot of crap in your session. It also means we might not need separate remember-me functionality -- if we set the session-timeout to a few months, it accomplishes the same thing that remember-me is supposed to. Need to investigate rails' session managment/configuration further (also note that long-term cookie storage needs to be documented in privacy policy).
+By default, rails 2.0 stores session state in a cookie. This is really efficient -- as long as you don't store a lot of crap in your session.
+
+This is what we (and rails) store in the session so far:
+
+  * `flash`: rails' status-message for the next page
+  * `return_to`: restful_authentication's return-to-previous-url following self-reg/login
+  * `person_id`: restful_authentication's logged-in person id
+  * `auth_expires`: our date after which we ignore the person_id stored in the cookie (forcing the user to re-login)
 
 ==Session Helpers==
 
@@ -22,3 +29,11 @@ The RestfulAuthenticationPlugin provides a number of helpers; see the lib/authen
   * To create a new session, navigate to `/session/new` (aka `new_session_path`), which displays the `app/views/sessions/new.html.erb` view (via the `SessionsController.new` method). This is the _Login_ page.
   * To delete the current session, delete `/session` (aka invoke delete method on `session_path`). The link to this method is the _Logout_ link (see the header links in `app/views/layouts/application.html.erb`).
   * To view the current person, navigate to `/session` (aka `session_path`). This redirects to the current person (like `/people/1`).
+
+==Remember Me Scheme==
+
+The restful_authentication plugin comes with its own remember-me scheme, which involves a couple of fields in the PersonModel, and a separate remember-me cookie. But because rails automatically prevents session-cookie tampering, we can just store the remember-me expiration in the session cookie (as `auth_expires`) instead of using the db and a separate cookie.
+
+It works like this: Via the sliding_sessions plugin, we keep the session cookie from expiring until after 4 months (`ApplicationController.REMEMBER_ME_EXPIRES` constant) of non-use. If, when the user logs in, she doesn't check the Remember Me checkbox, we set the `auth_expires` field of her session cookie to 1 hour. If she makes another request for which we check authentication in the next 1 hour (and hasn't explicitly logged-out), we'll check the cookie's `auth_expires` field, see that she's still authenticated, and (if there's less than 1 hour remaining) re-set the field to another 1 hour.
+
+If she does check the Remember Me checkbox, we'll set her `auth_expires` field to 4 months. After those four months are up, she will have to login again. Like above, if she makes a request for which we check authentication within 1 hour of the `auth_expires` field expiring, we'll re-set the field to another 1 hour -- so she won't be logged-out while she's actively working on something.
