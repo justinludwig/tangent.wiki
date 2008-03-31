@@ -1,0 +1,6 @@
+#summary WOMM meeting April 4 08
+#labels Meeting-Notes
+
+=Agenda=
+
+* Groups -- do we need an admin group for site admin features (listing all people, editing/deleting people; listing all events, editing/deleting events)?
