@@ -1,0 +1,93 @@
+#summary Notes on a possible Privilege model.
+#labels Phase-Design
+
+=Privilege Model=
+
+Represents the permission of a person to perform an action (usually on a specific type of object). Privileges are not editable via a web interface; they are created only via a migration script (they are, however, relateable via web interface).
+
+In code we'll use symbols (ie `:delete_event`) to identify privileges; these symbols will be mapped to privilege db ids via the same config which defines the privileges in the db (and which the migrations script will use to create the privileges in the db). And we can use a method in the application controller (ie `has_privilege?`) to check if the current user has been granted the specified privilege on the specified object.
+
+==Relationships==
+
+  * has-many RoleModel
+    * which, in turn, belongs-to an OrganizationModel
+
+==Fields==
+
+  * name
+    * display name
+  * description
+    * short description
+  * global_only
+    * true if this privilege is meaningful only for global organizations (EveryOrganization or NoOrganization)
+    * for example, `create_event` isn't meaningful for regular organizations, since anyone can create an event (although she must have `relate_event` for the organization to relate an event to an organization)
+
+==Instances==
+
+In general, privileges will be composed of the CRUD operations (create, view, edit, delete) plus the various tangent objects (person, event, activity, participant, organization, role). Objects which can be related to an organization (such as event or role) also have `relate` and `unrelate` operations; such privileges control whether a user can relate an object of that type to the role's organization (for example, `relate_event` allows a person to designate certain events as official events for the organization).
+
+====People====
+
+All are global_only:
+
+  * create_person
+  * view_person
+  * view_self
+  * edit_person
+  * edit_self
+  * delete_person
+  * delete_self
+
+====Events====
+
+  * create_event
+    * global_only
+  * view_event
+  * edit_event
+  * delete_event
+  * relate_event
+  * unrelate_event
+
+====Activities====
+
+  * create_activity
+  * view_activity
+  * edit_activity
+  * delete_activity
+
+====Participants====
+
+  * create_participant
+    * aka sign-up others
+  * create_participant_for_self
+    * aka sign-up self
+  * view_participant
+    * aka view the list of people who've signed-up
+  * view_participant_for_self
+    * aka see if you yourself are signed-up
+  * edit_participant
+    * change state from invited to confirmed to tentative, etc (for others)
+  * edit_participant_for_self
+    * change state for self
+  * delete_participant
+    * aka withdraw others
+  * delete_participant_for_self
+    * aka withdraw self
+
+====Organizations====
+
+  * create_organization
+    * global_only
+  * view_organization
+  * edit_organization
+  * delete_organization
+
+=====Roles====
+
+  * create_role
+    * global_only
+  * view_role
+  * edit_role
+  * delete_role
+  * relate_role
+  * unrelate_role
