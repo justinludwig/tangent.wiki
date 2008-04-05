@@ -1,0 +1,23 @@
+#summary Notes on a possible Role model.
+#labels Phase-Design
+
+=Role Model=
+
+Represents the privileges (aka permissions) granted to a group of people for an organization.
+
+==Relationships==
+
+  * belongs-to OrganizationModel (organization)
+  * has-many PersonModel (members)
+  * has-many PrivilegeModel (privileges)
+
+==Fields==
+
+  * name
+    * display name
+  * description
+    * short description of the role
+  * created_at?
+  * updated_at?
+  * created_by?
+  * updated_by?
