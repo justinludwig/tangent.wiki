@@ -4,3 +4,15 @@
 =Agenda=
 
   * Groups -- do we need an admin group for site admin features (listing all people, editing/deleting people; listing all events, editing/deleting events)?
+
+=Minutes=
+
+  * update:
+    * justin: added yui js/css to rails-tan; added application helpers for styled form controls (ie property_line_tag, labeled_check_box_tag, etc).
+    * adam: added events; working on event relationships -- how to have multiple types of relationships between the same two models (ie creator relation between person and event, coordinator relation between person and event)?
+  * groups:
+    * probably need some form of access-control for admin-only actions (edit/delete events, etc)
+    * todo: flesh this out
+  * organizations:
+    * eventually will need capability for different organizations (aka Habitat for Humanity and the Salvation Army) to have special listings just for events within their own organization
+    * todo: flesh this out
