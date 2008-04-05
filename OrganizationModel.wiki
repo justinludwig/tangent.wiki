@@ -1,0 +1,30 @@
+#summary Notes on a possible organization model.
+#labels Phase-Design
+
+=Organization Model=
+
+Represents an organization, like habitat for humanity.
+
+Each organization would have its own page (`/organizations/27`), which would display information about the organization, including the organization's events. Organization-specific searches could also be performed (for events, activities, etc).
+
+People can be associated with an organization via roles. Roles encapsulate the privileges a person has for the organization and the things related to the organization (events/activities/roles). A person may be a member of more than one role.
+
+==Built-Ins==
+
+There will be two built-in, global organizations: EveryOrganization, and NoOrganization. The roles of EveryOrganization apply to all organizations (and so might allow for an admin user to delete any event). The roles of NoOrganization apply to objects not related to any organization (like an event not sponsored by an organization), and also may include privileges not applicable to individual organizations (aka `global_only` privileges, such as `create_person`).
+
+There also will be two built-in, global people: RegisteredPerson, and AnonymousPerson. RegisteredPerson can be added to any role to grant any registered person the privileges associated with the role (for example, allow any registered person to sign-up to activities). AnonymousPerson can be added to any role to grant any anonymous person the privileges associated with the role (for example, allow any anonymous person to view events).
+
+==Relationships==
+
+  * has-many RoleModel (members)
+  * has-many EventModel (events)
+
+==Fields==
+
+  * name
+  * details
+    * full-page details which display on the organization's page
+  * tags
+  * created_at?
+  * updated_at?
