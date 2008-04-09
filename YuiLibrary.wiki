@@ -1,0 +1,16 @@
+#summary The YUI client-side library.
+#labels Phase-Implementation,Code-Plugins
+
+=YUI Library=
+
+Provides core javascript library, including language helper functions, asynchronous requests, and fancy controls (like sexy buttons or the popup calendar).
+
+====Website====
+http://developer.yahoo.com/yui/
+
+====License====
+BSD (Yahoo)
+
+==Integration==
+
+The basic yui css and the "sam" skin are included in application.html.erb via an application -helper. The YAHOO global object (with its language helper functions) and the yui events module are also included in application.html.erb via an application-helper. All the other yui js is included asynchronously via the yui loader utility -- so they may not be immediately accessible on page load. You must subscribe to the App.onInit event (see public/javascripts/application.js) if you need access to other yui js on page load.
