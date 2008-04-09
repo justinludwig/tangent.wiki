@@ -1,0 +1,12 @@
+#summary The will_paginate plugin.
+#labels Phase-Implementation,Code-Plugins
+
+=will_paginate Plugin=
+
+Provides pagination functionality.
+
+====Website====
+http://github.com/mislav/will_paginate/
+
+====License====
+MIT (PJ Hyett and Mislav Marohnić)
