@@ -1,0 +1,12 @@
+#summary The sliding_sessions plugin.
+#labels Phase-Implementation,Code-Plugins
+
+=sliding_sessions Plugin=
+
+Used to prevent the session cookie from expiring until x amount of time after the user's last request. For tangent, four months (the REMEMBER_ME constant in the application controller).
+
+====Website====
+http://squarewheel.wordpress.com/2007/11/03/session-cookie-expiration-time-in-rails/
+
+====License====
+MIT (Paweł Stradomski)
