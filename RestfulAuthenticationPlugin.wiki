@@ -1,7 +1,20 @@
 #summary Using restful_authentication plugin for people and sessions.
+#labels Phase-Implementation,Code-Plugins
 
 =restful_authentication Plugin=
 
+Provides a PersonModel, and a session controller for SessionManagement.
+
+====Website====
+http://svn.techno-weenie.net/projects/plugins/restful_authentication/
+
+====License====
+MIT (Rick Olson)
+
+====Dependencies====
+ActsAsStateMachinePlugin
+
+==Integration Steps=
 from: http://amanzi.blogspot.com/2008/03/rails-authentication.html
 
   * install auth plugins
