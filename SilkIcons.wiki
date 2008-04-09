@@ -1,0 +1,12 @@
+#summary Silk icon library.
+#labels Phase-Implementation
+
+=Silk Icons=
+
+Icons used in the web ui. Only those actually used are added to source control in public/images/silk.
+
+====Website====
+http://www.famfamfam.com/lab/icons/silk/
+
+====License====
+[http://creativecommons.org/licenses/by/2.5/ cc-attribution] (Mark James)
