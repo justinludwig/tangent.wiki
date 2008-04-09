@@ -1,0 +1,15 @@
+#summary The acts_as_state_machine plugin.
+#labels Phase-Implementation,Code-Plugins
+
+=acts_as_state_machine Plugin=
+
+Provides state-machine support for a model (such as PersonModel). Uses `state` field (by default) to track current state (ie passive, pending, active, deleted, etc).
+
+====Website====
+http://elitists.textdriven.com/svn/plugins/acts_as_state_machine/trunk/
+
+====License====
+MIT (Scott Barron)
+
+====Links====
+http://rails.aizatto.com/2007/05/24/ruby-on-rails-finite-state-machine-plugin-acts_as_state_machine/
