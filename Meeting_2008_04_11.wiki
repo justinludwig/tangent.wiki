@@ -1,0 +1,6 @@
+#summary WOMM meeting Apr 4 08
+#labels Meeting-Notes
+
+=Agenda=
+
+  * discuss OrganizationModel, and/or other proposals for dealing with organizations, groups, and/or access control
