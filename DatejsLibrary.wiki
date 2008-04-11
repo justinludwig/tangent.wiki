@@ -1,0 +1,14 @@
+#summary The datejs javascript library.
+#labels Phase-Implementation,Code-Plugins
+
+=datejs Library=
+
+Provides natural-language date parsing (like "tomorrow" or "tues 1 pm").
+
+====Website====
+
+http://www.datejs.com/
+
+====License====
+
+MIT (Coolite Inc)
