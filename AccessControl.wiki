@@ -1,0 +1,26 @@
+#summary Notes on access control.
+#labels Phase-Design
+
+=Access Control=
+
+Initially, there will be three types of users: administrative (ie _super users_), authenticated, and anonymous. Some actions may be performed only by administrative users (who are necessarily also authenticated), some actions only by authenticated users (including administrative users), and some by any users (including anonymous users).
+
+The master logic for this is encapsulated in the `PriviligedSystem` module, found in the lib/privileged_system.rb file (not sure why in lib, other than for consistency with the `AuthetnicatedSystem` of the RestfulAuthenticationPlugin). `PrivilegedSystem`, which is mixed in to all controllers and helpers, contains two key methods: `has_privilege?` and `has_privilege` (one with a question mark, and one without).
+
+Each of these two methods takes as arguments one or more privilege symbols (like `:edit_people`, `:edit_self`, etc.; see PrivilegeModel). The "question-mark" variant, `has_privilege?` returns true if the current user has the specified privileges, and false if not. The other variant, `has_privilege`, does nothing if the current user has the specified privileges, but invokes the `AuthenticatedSystem`'s `access_denied` method if not.
+
+The `access_denied` method renders a 401 page if the current user has already been authenticated, and the login page if the user is still anonymous.
+
+===Privileges===
+
+Each privilege is simply listed as one of the values in the administrative, authenticated, or anonymous privilege-arrays in `PrivilegedSystem`. Eventually privileges with be database objects; see PrivilegeModel.
+
+===Super User===
+
+Administrative users, or "super users", are simply those users whose id is listed in the `PrivilegedSystem::SUPER_USER_IDS` array. Initially, this is just the first person created.
+
+===Helpers===
+
+Some access decisions are more complicated than just whether the user is an admin, authenticated, or anonymous. For example, authenticated users can edit their own personal profile, but they cannot edit the profiles of any other people; and (authenticated) event coordinators can edit the events which they coordinate, but they cannot edit events which they do not coordinate.
+
+To manage access control for these situations, helper mixins for people and events (and others) include such methods as `has_privilege_for_person?` and `has_privilege_for_event?`. The `has_privilege_for_person?` helper checks that the current user either has a specified general privilege (like `:edit_person`); or that the current user is the specified person, and the user has the specified "self" privilege (like `:edit_self`). The `has_privilege_for_event?` helper also checks that the current user either has a specified general privilege (like `:edit_event`), or that the current user is a coordinator of the specified event.
