@@ -1,0 +1,26 @@
+#summary Notes on form helpers.
+#labels Phase-Implementation
+
+=Form Helpers=
+
+The application_helper and application_form_builder mixins include a bunch of button/link/field helpers. The difference between the helpers in the two files is that the methods in application_form_builder are intended to operate on a model object (as a custom form-builder for the [http://ap.rubyonrails.com/classes/ActionView/Helpers/FormHelper.html#M000186 form_for] method), whereas the methods in application_helper may be used anywhere. Contrast `app/views/events/new.html.erb` (which creates a new event model object) with `app/views/sessions/new.html.erb` (which simply invokes a controller action).
+
+===Property Lines===
+
+The most important methods in each of the two helper mixins are the `propert_line` (form-builder) and `property_line_tag` (conventional helper) methods. They render a standard property line, with a label or the left and a field on the right (and optionally a description and some other goodies).
+
+With the form-builder variant, you specify the method name of the field type to render (like `:text_field` or `:datetime_input`), the field name of the model object (like `:name` or `:start_date`), and then some optional extras like a custom label or description for the field:
+
+{{{
+<%= f.property_line :datetime_input, :start_date, :label => "Start", :required => true, :description => 'free-form date' %>
+}}}
+
+With the conventional helper, you have to actually invoke the method of the field type to render (like `text_field_tag` or `datetime_input_tag`), specify the id of the rendered field, and then specify some optional extras like a custom label or description:
+
+{{{
+<%= property_line_tag text_field_tag("login", nil, :class=> "medium"), "login", :label => "Email" %>
+}}}
+
+===Other Helpers===
+
+The application helper has a number of special button/link/field helpers which simply massage the html of the standard rails helpers to add a few extra conveniences. For example, the `styled_submit_tag` behaves just like the standard rails `submit_tag` methods, but the `styled_submit_tag` renders the html needed to display a prettier YUI button. As another example, the `titled_image_tag` behaves just like the standard rails `image_tag`, except that the `titled_image_tag` automatically sets the `title` attribute of the image to the same text specified for the `alt` attribute (so that both ie and ff will display the text as a tooltip).
