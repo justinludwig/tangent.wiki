@@ -1,0 +1,26 @@
+#summary Notes on paging helpers.
+#labels Phase-Implementation
+
+=Paging Helpers=
+
+Tangent uses the WillPaginatePlugin for paging. It adds a `paginate` method to models that behaves like the standard `find` method, except that `paginate` returns just a single page of results. The `paginate` method can be parameterized with `page` (page number to select), `order` (sort order), and `per_page` (items per page) parameters.
+
+The application controller has helper methods to pull these parameters from standard request parameter values: `requested_page`, `requested_order`, and `requested_per_page`. An example of their usage follows:
+
+{{{
+Person.paginate :all, :page => requested_page, :order => requested_order, :per_page => requested_per_page
+}}}
+
+The default order is by id. To change the default order, pass in an order string to `requested_order`; the following orders people by their display_name field:
+
+{{{
+Person.paginate :all, :page => requested_page, :order => requested_order('display_name'), :per_page => requested_per_page
+}}}
+
+===Paging Links===
+
+The application helper has helper methods to draw the links with the proper request parameters. The `links_to_page` methods draws out the prev/next links for the page of items returned by the `paginate` method. The `link_to_order_by` draws the sort link for a particular page column. For example, the following would draw the link to reorder a table by the display_name field:
+
+{{{
+link_to_order_by 'Display Name', 'display_name'
+}}}
