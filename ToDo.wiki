@@ -5,11 +5,7 @@ _Actionable items should be written up in [http://code.google.com/p/tangent/issu
 
 =TODO=
 
-  * add time-zone field to PersonModel (see http://mad.ly/2008/04/09/rails-21-time-zone-support-an-overview/)
-  * add about_me field to PersonModel
-  * add address fields to EventModel
   * use acts_as_taggable_on_steroids for tags?
-  * allow participant to withdraw
   * get email working
     * use google org account to send mail?
     * notifications on:
@@ -19,6 +15,7 @@ _Actionable items should be written up in [http://code.google.com/p/tangent/issu
       * participant sign-up
       * participant withdrawal
   * better organization of the events/show and activities/show pages
+  * streamline steps for unregistered person to sign-up for an activity
   * fancy header and logo
   * fancy home page with examples
   * unit/functional tests
