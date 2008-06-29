@@ -11,7 +11,7 @@ http://github.com/caritos/action_mailer_tls
 
 ====License====
 
-MIT (Anatol Pomozov, Marc Chung, Eladio Caritos)
+MIT (Stephen Chu: http://www.stephenchu.com/2006/06/how-to-use-gmail-smtp-server-to-send.html)
 
 ====Usage====
 
