@@ -1,0 +1,31 @@
+#summary Sending email with google apps.
+#labels Phase-Implementation
+
+=Sending Email=
+
+Rails' action-mailer infrastructure makes sending email easy. The main
+trick is to make it work with google apps. The ActionMailerTlsPlugin is
+required for this, which extends ruby's native smtp support to work
+over an ssl connection.
+
+==The Five Hundred==
+
+Gmail also has a 500-email-per-day limit for all email accounts. To
+work-around this, tangent can send email from multiple accounts (see
+InstallingTangent#Email_Settings).
+
+The logic for rotating among accounts is handled by the
+`ApplicationMailer` class' `set_defaults` method; all other mailers
+should extend this class and invoke this method when creating a new
+message.
+
+==Development Accounts==
+
+Each tangent user must have a unique email address. A convenient way
+of creating real email addresses for test users during development is
+to create an email list, and make your personal email account the only
+recipient of this list.
+
+This is easy to do with google apps. Login (and navigate to Manage Accounts if you're not already at the Dashboard), navigate to User Accounts, and click the "Create email list" link. Enter the list name, and your email address as recipient (it can be any personal address, not just your
+swwomm account). I've been prefixing my dev lists with "xj-", like
+"xj-alice" and "xj-bob" etc.
