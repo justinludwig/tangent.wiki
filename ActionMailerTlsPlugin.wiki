@@ -1,0 +1,18 @@
+#summary Using action_mailer_tls plugin to send email via gmail.
+#labels Code-Plugins
+
+=action_mailer_tls Plugin=
+
+Allows ruby's smtp class to use a tls connection to send email (required for gmail).
+
+====Website====
+
+http://github.com/caritos/action_mailer_tls
+
+====License====
+
+MIT (Stephen Chu: http://www.stephenchu.com/2006/06/how-to-use-gmail-smtp-server-to-send.html)
+
+====Usage====
+
+See http://www.iannopollo.com/articles/2008/02/11/talking-to-gmail-with-ruby-and-rails/
