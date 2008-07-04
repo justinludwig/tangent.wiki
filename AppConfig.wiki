@@ -1,0 +1,69 @@
+#summary Adding application-specific config settings.
+#labels Phase-Implementation
+
+=AppConfig=
+
+There are some config settings that we should never checkin to source
+control, such as the application's session-cookie secret, or the
+passwords for the notification mailer accounts. Also, there are other
+settings that each third-party who downloads and configures tangent
+will change, such as the name of the application or the contact email
+address.
+
+For this reason, we won't checkin some configuration files, such as
+`app_config.yml`, but will instead generate them via the `app:install`
+rake task.
+
+==The Rake Task==
+
+The `app:config` task (depended on by `app:install`) in the
+`lib/tasks/install_tangent.rake` file reads in the existing app_config
+file, and prompts the user to change or add new settings. Any time a
+new setting is added to AppConfig that is either mandatory or has a
+default value, the config rake task should be updated to include the
+default value, and prompt the user for a custom value.
+
+==The Config File==
+
+The rake task creates or updates the `config/app_config.yml` file. It
+consists of four sections: `common`, `development`, `test`, and
+`production`:
+
+{{{
+---
+common:
+ name: Tangent
+ remember_me_expires: 4.months
+development:
+ remember_me_expires: 1.year
+test:
+ remember_me_expires: 1.month
+production:
+ remember_me_expires: 1.day
+}}}
+
+The common section represents the defaults shared by the other
+environments (dev, test, and production), and is the only section
+configured by the rake task. The other three sections are the
+environment-specific settings (for example, if you wanted to have a
+different `remember_me_expires` setting for your dev and production
+environments). All sections are optional (so for example you might
+only have a common section).
+
+This config file is excluded from source control.
+
+==The Rails Initializer==
+
+The `config/initializer/app_config.rb` file exists to load up the
+settings and to invoke any necessary rails initialization calls
+required by the settings (for example, it sets rails' default
+time-zone using the time-zone specified in the app_config.yml file).
+It loads all the settings into the `AppConfig` class.
+
+==The AppConfig Class==
+
+To access the config settings programmatically, use the AppConfig class:
+
+{{{
+"Welcome to #{AppConfig.name}!"
+}}}
