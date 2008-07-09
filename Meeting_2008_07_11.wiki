@@ -1,0 +1,23 @@
+#summary WOMM meeting July 11 2008.
+#labels Meeting-Notes
+
+=Agenda=
+
+  * add about_me field to person model?
+    * this way, person's profile page would have some content
+    * each person could choose to reveal info about him/herself or not (like real name, age, interests, etc)
+  * add address fields to event model?
+    * seems like all events have a location
+    * adding address fields would give structure to the location data
+    * fields would be optional, so coordinator could for example just enter venue_name and city (like "Key Arena", "Seattle")
+  * better organization of events and activities pages
+    * justin has some mockups
+  * email notifications
+    * done:
+      * self-reg
+    * todo:
+      * event create/update/delete?
+      * activity create/update/delete?
+      * participant sign-up/withdrawal?
+  * use [http://svn.viney.net.nz/things/rails/plugins/acts_as_taggable_on_steroids/README acts_as_taggable_on_steroids] instead of unstructured csv of tags?
+    * easier to do it now, rather than migrate from unstructured data later
