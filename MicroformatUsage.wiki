@@ -1,0 +1,88 @@
+#summary Microformat usage.
+#labels Phase-Implementation
+
+=Microformat Usage=
+
+The show event and activity pages should use the [http://microformats.org/wiki/hcalendar hCalendar] and [http://microformats.org/wiki/hcard hCard] microformats to encode event and location data.
+
+The show event page should have the following microformat structure:
+{{{
+<div class="vevent">
+  <h1 class="summary">Halloween</h1>
+
+  <div>
+    <span class="dstart" title="2008-10-31T22:00Z">Fri, Oct 31 '08, 10 PM</span>
+    -
+    <span class="dend" title="2008-10-31T23:30Z">11:30 PM</span>
+  </div>
+
+  <div class="location vcard">
+    <a class="fn org url" href="http://toddshouse.com/">Todd's House</a>
+    <address class="adr">
+      <span class="street-address">123 Fake Street</span>
+      <span class="street-address">Suite 666</span>
+      <span class="locality">Nowheresville</span>
+      <span class="region">OH</span>
+      <span class="postal-code">45678</span>
+      <span class="country-name">USA</span>
+    </address>
+    <span class="tel">123-456-7890</span>
+  </div>
+
+  <div class="vcard">
+    Coordinated by <a class="organizer fn n url" href="/people/7">Todd</a>
+  </div>
+  <div>
+    Tagged as 
+    <ul>
+      <li class="category">holiday</li>
+      <li class="category">party</li>
+    </ul>
+  </div>
+
+  <div>
+    Created on <span class="created" title="2008-08-08T08:08:08.008Z">Aug 8 2008 at 8:08 AM</span>
+  </div>
+  <div>
+    Last modified on <span class="last-modified" title="2008-08-08T08:08:08.008Z">Aug 8 2008 at 8:08 AM</span>
+  </div>
+
+  <div class="description">
+    Directions:
+    ...
+  </div>
+</div>
+}}}
+
+And the show activity page should have the following microformat structure:
+{{{
+<div class="vevent">
+  <h1 class="summary">Bring Chips for <a class="related-to" rel="parent" href="/events/666">Halloween</a></h1>
+
+  <div>
+    <span class="dstart" title="2008-10-31T22:00Z">Fri, Oct 31 '08, 10 PM</span> 
+    -
+    <span class="dend" title="2008-10-31T23:30Z">11:30 PM</span>
+  </div>
+
+  <div>
+    Tagged as 
+    <ul>
+      <li class="category">food</li>
+    </ul>
+  </div>
+
+  <div class="description">
+    Directions:
+    ...
+  </div>
+
+  <table>
+    <tr class="attendee">
+      <td class="vcard"><a class="fn n url" href="/people/6">Justin</a></td>
+      <td class="partstat"><span title="needs-action">Invited</span></td>
+      (also: accepted, declined, tentative)
+    </tr>
+  </table>
+</div>
+}}}
