@@ -11,21 +11,21 @@ The show event page should have the following microformat structure:
   <h1 class="summary">Halloween</h1>
 
   <div>
-    <span class="dstart" title="2008-10-31T22:00Z">Fri, Oct 31 '08, 10 PM</span>
+    <span class="dtstart" title="2008-10-31T22:00Z">Fri, Oct 31 '08, 10 PM</span>
     -
-    <span class="dend" title="2008-10-31T23:30Z">11:30 PM</span>
+    <span class="dtend" title="2008-10-31T23:30Z">11:30 PM</span>
   </div>
 
   <div class="location vcard">
     <a class="fn org url" href="http://toddshouse.com/">Todd's House</a>
-    <address class="adr">
+    <div class="adr">
       <span class="street-address">123 Fake Street</span>
       <span class="street-address">Suite 666</span>
       <span class="locality">Nowheresville</span>
       <span class="region">OH</span>
       <span class="postal-code">45678</span>
       <span class="country-name">USA</span>
-    </address>
+    </div>
     <span class="tel">123-456-7890</span>
   </div>
 
@@ -60,9 +60,9 @@ And the show activity page should have the following microformat structure:
   <h1 class="summary">Bring Chips for <a class="related-to" rel="parent" href="/events/666">Halloween</a></h1>
 
   <div>
-    <span class="dstart" title="2008-10-31T22:00Z">Fri, Oct 31 '08, 10 PM</span> 
+    <span class="dtstart" title="2008-10-31T22:00Z">Fri, Oct 31 '08, 10 PM</span> 
     -
-    <span class="dend" title="2008-10-31T23:30Z">11:30 PM</span>
+    <span class="dtend" title="2008-10-31T23:30Z">11:30 PM</span>
   </div>
 
   <div>
