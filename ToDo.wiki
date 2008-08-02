@@ -6,16 +6,10 @@ _Actionable items should be written up in [http://code.google.com/p/tangent/issu
 =TODO=
 
   * use acts_as_taggable_on_steroids for tags?
-  * get email working
-    * use google org account to send mail?
-    * notifications on:
-      * self-reg
+  * notifications on:
       * event create/update/delete?
       * activity create/update/delete?
-      * participant sign-up
-      * participant withdrawal
-  * better organization of the events/show and activities/show pages
-  * streamline steps for unregistered person to sign-up for an activity
+      * participant sign-up/withdrawal?
   * fancy header and logo
   * fancy home page with examples
   * unit/functional tests
