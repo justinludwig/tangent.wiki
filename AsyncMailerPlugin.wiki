@@ -1,0 +1,18 @@
+#summary Sends mail via new thread.
+#labels Code-Plugins
+
+=async_mailer Plugin=
+
+Spawns a new thread to deliver email, so user doesn't have to wait for smtp server to accept message before the next page can be displayed.
+
+====Website====
+
+http://svn.datanoise.com/async_mailer/
+
+====License====
+
+MIT (Kent Sibilev)
+
+====Usage====
+
+http://www.datanoise.com/articles/2006/7/14/asynchronous-email-delivery
