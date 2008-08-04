@@ -1,0 +1,20 @@
+#summary Adds tagging capabilities to selected models.
+#labels Code-Plugins
+
+=acts_as_taggable_on_steroids Plugin=
+
+Adds tagging capabilities to selected models (searching by tags, counting tags, producing tag clouds, etc.).
+
+====Website====
+
+http://svn.viney.net.nz/things/rails/plugins/acts_as_taggable_on_steroids
+
+====License====
+
+MIT (Jonathan Viney)
+
+====Usage====
+
+Add `acts_as_taggable` declaration (and optional `cached_tag_list` field) to any model to make it taggable via `tag_list` field. Each tag name has a `Tag` model instance (with a `name` field); and a `Tagging` model instance is used to join the `Tag` and the `acts_as_taggable` instances.
+
+See http://svn.viney.net.nz/things/rails/plugins/acts_as_taggable_on_steroids/README
