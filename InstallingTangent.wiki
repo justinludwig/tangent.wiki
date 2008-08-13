@@ -58,3 +58,31 @@ three accounts:
  * `my-mailer102@swm.com`
 
 All accounts must have the same password.
+
+==Configuring Log Rotation==
+
+On unix, you can use the `logrotate` program to archive and delete old logs. Here's the suggested configuration (which you'd add to `logrotate.conf`, usually located at `/logrotate.conf`:
+
+{{{
+/projects/tan/rails-tan/log/production.log {
+    missingok
+    daily
+    copytruncate
+    notifempty
+    rotate 7
+    compress
+    delaycompress
+}
+
+/projects/tan/rails-tan/log/audit.log {
+    missingok
+    daily
+    copytruncate
+    notifempty
+    rotate 30
+    compress
+    delaycompress
+}
+}}}
+
+This will archive the production.log (main application log) and audit.log files every day, deleting the old production.logs after 7 days, and deleting the old audit.logs after 30 days. See the `logrotate` man files or http://www.nullislove.com/2007/09/10/rotating-rails-log-files/ for more information.
