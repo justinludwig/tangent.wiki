@@ -5,10 +5,7 @@ _Actionable items should be written up in [http://code.google.com/p/tangent/issu
 
 =TODO=
 
-  * notifications on:
-      * event create/update/delete?
-      * activity create/update/delete?
-      * participant sign-up/withdrawal?
   * fancy header and logo
   * fancy home page with examples
   * unit/functional tests
+  * figure out what happens when a person is deleted, an event is deleted, and an activity is deleted
